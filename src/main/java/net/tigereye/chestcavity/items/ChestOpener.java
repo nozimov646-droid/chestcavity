@@ -61,7 +61,7 @@ public class ChestOpener extends Item {
 						player.playSound(SoundEvents.BLOCK_CHEST_OPEN, SoundCategory.PLAYERS, .75f, 1);
 					}
 				}
-				else{
+				else if (target != player) { // opening your own chest cavity no longer hurts
 					if (!shouldKnockback) {
 						target.damage(player.getDamageSources().generic(), 4f); // this is to prevent self-knockback, as that feels weird.
 					} else {
